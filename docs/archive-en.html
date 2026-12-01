@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical archive · G614JVR Hackintosh</title>
+<meta name="description" content="Technical archive · G614JVR">
+<link rel="alternate" hreflang="zh-CN" href="archive.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="theme.js" defer></script>
+<script src="effects.js" defer></script>
+<link rel="stylesheet" href="experience.css">
+<script src="experience.js" defer></script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="pointer-light" aria-hidden="true"></div>
+<header><div class="wrap nav">
+<a class="brand" href="en.html">G614JVR<span> / </span>Hackintosh</a>
+<nav aria-label="Main navigation"><a href="en.html">Home</a><a href="en.html#compat">Compatibility</a><a href="en.html#downloads">Resources</a><a href="guide-en.html">Installation guide</a></nav>
+<div class="preferences"><div class="locale" role="group" aria-label="Language"><a href="archive.html" lang="zh-CN">中文</a><span aria-current="page">EN</span></div>
+<label class="theme">Theme <select id="theme"><option value="pink">Sakura Pink</option><option value="lilac">Lavender</option><option value="blue">Glacier Blue</option><option value="dark">Graphite</option></select></label></div>
+</div></header>
+<main class="wrap">
+<div class="archive-header"><div><p class="model">ROG STRIX G16 · G614JVR</p><h1>Technical archive</h1><p class="lead">Browse the hardware, firmware, lighting and Thunderbolt notes recorded for this machine.</p><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/backup/README.original.md">Original Markdown</a></div><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" alt=""></div>
+<div class="guide-layout"><aside class="guide-toc"><nav aria-label="Chapters"><strong>Chapters</strong><a href="#overview">Overview</a><a href="#compatibility">Hardware compatibility</a><a href="#lighting">Keyboard backlight and AuraPilot</a><a href="#versions">Versions and boot arguments</a><a href="#bios">BIOS and pre-installation checks</a><a href="#thunderbolt">Thunderbolt USB controller and NullMoth</a><a href="#screenshots">Screenshots</a><a href="#credits">Credits and license</a></nav></aside>
+<div><article class="guide-content archive-content"><section id="overview"><h2>Overview</h2><p>This OpenCore EFI targets the <strong>ASUS ROG Strix G16 G614JVR</strong> with Intel Raptor Lake-HX (Core i9-14900HX). The original notes cover macOS Sequoia 15.8 through Tahoe 26.7.3 in pure UEFI mode.</p>
+<p>The initial EFI was generated with the NullMoth <code>1401</code> Windows tool and refined with <a href="https://github.com/bilijp153">bilijp153</a>.</p>
+<blockquote>
+<p>[!NOTE]
+The community-maintained NVIDIA Metal driver for the RTX 4060 is experimental, and stability is unconfirmed. A Thunderbolt 4 AMD eGPU remains an untested possibility because the original project lacked the hardware to test it.</p>
+</blockquote></section><section id="compatibility"><h2>Hardware compatibility</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Hardware / driver</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motherboard</td>
+<td>G614JVR · HM770</td>
+<td>Working</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>i9-14900HX · 8P + 16E / 32 threads</td>
+<td>Requires hybrid core patches</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>DDR5</td>
+<td>Working; configuration depends on SKU</td>
+</tr>
+<tr>
+<td>iGPU</td>
+<td>Intel UHD · WhateverXe</td>
+<td>Reported working</td>
+</tr>
+<tr>
+<td>dGPU</td>
+<td>RTX 4060 Laptop · NullMoth Metal v3.1</td>
+<td>Experimental</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Realtek HDA</td>
+<td>Speakers and headphones; layouts 21, 22, 28, 66, 99</td>
+</tr>
+<tr>
+<td>Ethernet</td>
+<td>RTL8111 · RealtekRTL8111.kext</td>
+<td>Working</td>
+</tr>
+<tr>
+<td>Wi-Fi and Bluetooth</td>
+<td>Intel AX211 · OpenIntelWireless / itlwm</td>
+<td>Working</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>PCIe 4.0 NVMe</td>
+<td>Windows / macOS dual boot</td>
+</tr>
+<tr>
+<td>Keyboard and trackpad</td>
+<td>ASUF1416 / N-KeyBlocker.kext</td>
+<td>Working; patch addresses repeated enumeration</td>
+</tr>
+<tr>
+<td>Touch NumberPad</td>
+<td>G533 · AuraPilot</td>
+<td>Reported working</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>EC</td>
+<td>Battery readings available</td>
+</tr>
+<tr>
+<td>Thunderbolt 4 DP</td>
+<td>USB-C</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>HDMI and USB-C DP (100W PD)</td>
+<td>RTX 4060</td>
+<td>Requires experimental NullMoth driver</td>
+</tr>
+</tbody>
+</table></div></section><section id="lighting"><h2>Keyboard backlight and AuraPilot</h2><p>The keyboard LED backlight now works with macOS’s built-in keyboard brightness controls. Use macOS to brighten or dim the keyboard, and use <a href="https://github.com/Mochen-wu/AuraPilot-macOS">AuraPilot</a> to customize ambient lighting and effects or manage the LED power lock, similar to G-Helper or Armoury Crate on Windows. This keeps everyday brightness adjustments in macOS and puts lighting customization in AuraPilot.</p></section><section id="versions"><h2>Versions and boot arguments</h2><ul>
+<li>The original notes list Tahoe 26.7.3, OpenCore 0.9.x / 1.0.x, <code>MacBookPro16,2</code>, and pure UEFI. Check the EFI you are using for the exact OpenCore version.</li>
+<li>Generate your own SMBIOS Serial, MLB, and ROM values. Reusing someone else’s values can disrupt iMessage, FaceTime, and other Apple services.</li>
+<li>Add <code>nvrmacpibl=1</code> if you need discrete GPU backlight control.</li>
+<li>The trackpad uses interrupt mode by default. If it becomes unstable, add <code>-vi2c-force-polling</code> to force polling.</li>
+</ul></section><section id="bios"><h2>BIOS and pre-installation checks</h2><p><strong>Press <code>F2</code> at power-on for BIOS or <code>Esc</code> for the boot menu.</strong> After changing BIOS settings, boot Windows once to verify the existing boot chain.</p>
+<blockquote>
+<p>[!IMPORTANT]
+Installation affects the target partition. Back up your data and EFI first. If Windows uses BitLocker, save the recovery key or suspend BitLocker before changing Secure Boot.</p>
+</blockquote>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>State</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VMD</td>
+<td>Disabled</td>
+<td>Lets macOS enumerate NVMe. The original configuration uses AHCI mode.</td>
+</tr>
+<tr>
+<td>Secure Boot</td>
+<td>Disabled (<code>Other OS</code>)</td>
+<td>Allows unsigned OpenCore to boot.</td>
+</tr>
+<tr>
+<td>Above 4G Decoding</td>
+<td>Enabled</td>
+<td>NullMoth NVIDIA Metal needs complete BAR mapping.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original project notes that firmware on the relevant Intel ROG laptops may omit controls for Resizable BAR and CSM.</p></section><section id="thunderbolt"><h2>Thunderbolt USB controller and NullMoth</h2><p>macOS treats the Maple Ridge XHCI USB controller (<code>8086:1135</code>) on the Thunderbolt chain as an ejectable PCIe device. The menu-bar item offers two Eject entries. Using it disconnects the entire Thunderbolt chain and its USB devices.</p>
+<p>Add a <code>DeviceProperties</code> entry to a bridge on the Thunderbolt chain. The original example uses RP25 at <code>PciRoot(0x0)/Pci(0x1A,0x0)</code> with the numeric property <code>PCI-Thunderbolt = 1</code>. The controller is then published as <code>IOPCITunnelCompatible = Yes</code>, and the menu item disappears. The original project verified 10 Gbps using an RTL9210 bridge.</p>
+<blockquote>
+<p>[!WARNING]
+This property conflicts with NullMoth on this machine. Setting it on the root port changes how <code>IOPCIFamily</code> allocates 64-bit prefetchable MMIO windows. On this machine with a PCIe x8 dGPU, the original project recorded six boot loops without reaching WindowServer.</p>
+</blockquote>
+<pre><code class="language-text">NVRM: _sysCreateOs: RM Access Sys Cap creation failed: 0x56
+</code></pre>
+<p>To keep NullMoth working, keep the original root-port settings. A menu-bar manager can hide the icon. Use Finder or <code>diskutil eject</code> to eject drives.</p></section><section id="screenshots"><h2>Screenshots</h2><div class="archive-photos">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" loading="lazy" alt="G614JVR screenshot 7">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png" loading="lazy" alt="G614JVR screenshot 1">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%882.png" loading="lazy" alt="G614JVR screenshot 2">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%883.png" loading="lazy" alt="G614JVR screenshot 3">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%884.png" loading="lazy" alt="G614JVR screenshot 4">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%885.png" loading="lazy" alt="G614JVR screenshot 5">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%886.png" loading="lazy" alt="G614JVR screenshot 6">
+  <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%888.png" loading="lazy" alt="G614JVR screenshot 8">
+</div></section><section id="credits"><h2>Credits and license</h2><p>For technical research and education. Follow local laws and the relevant vendor agreements. This project is provided without warranty. See the <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/LICENSE">repository license</a>.</p>
+<p>Project credits</p>
+<ul>
+<li><a href="https://github.com/acidanthera/OpenCorePkg">OpenCorePkg</a></li>
+<li><a href="https://github.com/OpenIntelWireless">OpenIntelWireless</a></li>
+<li><a href="https://github.com/nullmoth/nvidia-macos-driver">NullMoth nvidia-macos-driver</a></li>
+<li><a href="https://github.com/nullmoth/1401">NullMoth 1401 Toolchain</a></li>
+<li><a href="https://github.com/laobamac/itlwm/releases">itlwm</a></li>
+<li><a href="https://github.com/b00t0x">b00t0x · WhateverXe Series</a></li>
+<li><a href="https://github.com/Mochen-wu/WhateverXe-G614JVR">Mochen-wu · WhateverXe-G614JVR</a></li>
+<li><a href="https://github.com/Mochen-wu/N-key-infinite-enumeration-reset-malfunction">Mochen-wu · N-key Reset Driver</a></li>
+<li><a href="https://github.com/Mochen-wu/AuraPilot-macOS">AuraPilot / Mac-asus-numberpad-driver</a></li>
+<li><a href="https://github.com/asus-linux-drivers/asus-numberpad-driver">asus-linux-drivers asus-numberpad-driver</a></li>
+<li><a href="https://dortania.github.io/">Dortania OpenCore Guide</a></li>
+<li><a href="https://github.com/bilijp153">极光呆呆脑 (bilijp153)</a></li>
+</ul></section></article>
+<nav class="archive-paging" aria-label="Chapters"><a class="button secondary" href="#overview" hidden>Previous chapter</a><a class="button" href="#compatibility" hidden>Next chapter</a></nav></div></div>
+</main><footer class="wrap"><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">Mochen-wu / G614JVR Hackintosh</a></footer><dialog class="photo-viewer" aria-label="Screenshot preview"><button type="button" aria-label="Close image">×</button><img alt=""></dialog>
+</body></html>

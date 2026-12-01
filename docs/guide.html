@@ -10,8 +10,11 @@
 <link rel="stylesheet" href="guide.css">
 <script src="theme.js" defer></script>
 <script src="effects.js" defer></script>
+<link rel="stylesheet" href="experience.css">
+<script src="experience.js" defer></script>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"></div>
 <div class="pointer-light" aria-hidden="true"></div>
 <header><div class="wrap nav">
 <a class="brand" href="./">G614JVR<span> / </span>Hackintosh</a>
@@ -22,15 +25,27 @@
 <main class="wrap">
 <div class="guide-intro"><p class="model">ROG STRIX G16 · G614JVR</p><h1>安装与维护指南</h1><p class="lead">从 OpenCore 准备、BIOS 设置到安装后的显卡、USB 和键盘灯光检查。</p><a class="button" href="#prepare">从安装前准备开始</a></div>
 <div class="guide-layout">
-<aside class="guide-toc"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#prepare">安装前准备</a><a href="#bios">BIOS 设置</a><a href="#install">安装流程</a><a href="#after">安装后检查</a><a href="#troubleshoot">故障排查与维护</a><a href="#references">参考资源</a></nav></aside>
+<aside class="guide-toc"><nav aria-label="本页目录"><strong>本页目录</strong><a href="#prepare">安装前准备</a><a href="#bios">BIOS 设置</a><a href="#efi">EFI 结构与检查</a><a href="#acpi">ACPI 与显示识别</a><a href="#install">安装流程</a><a href="#after">安装后检查</a><a href="#dual-boot">Windows 双系统与恢复</a><a href="#verify">实机验收清单</a><a href="#troubleshoot">故障排查与维护</a><a href="#references">参考资源</a></nav></aside>
 <article class="guide-content">
 <section id="prepare"><h2>安装前准备</h2><p>确认机型为 <strong>ROG Strix G16 G614JVR</strong>。先备份数据、现有 EFI 和 BIOS 设置。Windows 启用了 BitLocker 时，修改固件设置前请保存恢复密钥。</p><p>按目标系统选择 Sequoia 或 Tahoe 的 USB 定制包。它们是 USB 定制附件，安装介质和与本机匹配的完整 EFI 需另行准备。</p></section>
 <section id="bios"><h2>BIOS 设置</h2><p>开机按 <kbd>F2</kbd> 进入 BIOS，按 <kbd>Esc</kbd> 打开启动菜单。下列选项来自本机项目记录。改完设置后，先确认 Windows 仍能启动。</p><ul><li><strong>VMD</strong> · 项目配置为禁用，让 macOS 识别 NVMe。更改前确认 Windows 当前的存储模式。</li><li><strong>Secure Boot</strong> · 项目使用 <code>Other OS</code> 启动未签名的 OpenCore。</li><li><strong>Above 4G Decoding</strong> · NullMoth NVIDIA Metal 配置依赖完整的 BAR 映射。</li></ul></section>
+<section id="efi"><h2>EFI 结构与检查</h2><p>在 U 盘 EFI 分区检查以下结构。文件名按实际配置填写。</p><pre><code>EFI/
+├── BOOT/BOOTx64.efi
+└── OC/
+    ├── ACPI/
+    ├── Drivers/
+    ├── Kexts/
+    ├── OpenCore.efi
+    └── config.plist</code></pre><p>确认 <code>ACPI → Add</code>、<code>Kernel → Add</code> 和 <code>UEFI → Drivers</code> 的启用项都有对应文件。用同一版本 OpenCore 附带的 <code>ocvalidate</code> 检查配置，保留修改前的副本。</p></section>
+<section id="acpi"><h2>ACPI 与显示识别</h2><p>ACPI 表与 BIOS、机型和硬件路径相关。先核对现有 SSDT 和 <code>config.plist</code> 的引用，再决定是否需要新增补丁。套用其他 VivoBook 或 ROG 机型的 SSDT 前，先确认设备路径是否匹配。</p><p>外接屏异常时，先确认连接的是哪个端口、走哪块 GPU，并记录分辨率和刷新率。只有确认是显示识别问题时，再采集本机屏幕的 EDID 排查。</p></section>
 <section id="install"><h2>安装流程</h2><details open><summary>准备安装 U 盘和 EFI</summary><p>按 OpenCore 指南制作 macOS 安装介质。检查本机 EFI 的 ACPI、驱动、kext 和 <code>config.plist</code>，按目标版本使用适配的 USB 定制。</p></details><details><summary>从 U 盘试启动</summary><p>从启动菜单选择 U 盘的 UEFI 启动项，进入 OpenCore。确认能看到安装介质和预期的目标盘，再开始安装。若盘符或分区不明确，先退出安装程序。</p></details><details><summary>验证后迁移 EFI</summary><p>首次进入系统后，先测试键盘、触控板、显示和 USB。确认可以稳定启动，再按 OpenCore 指南迁移 EFI，并保留可以启动的 U 盘用于恢复。</p></details></section>
 <section id="after"><h2>安装后检查</h2><ul><li><strong>SMBIOS</strong> · 为自己的配置生成 Serial、MLB 和 ROM，再登录 Apple 服务。</li><li><strong>键盘灯光</strong> · macOS 原生控制键盘背光亮度，AuraPilot 管理氛围灯、灯效和 LED 电源锁。</li><li><strong>外接显示</strong> · HDMI 和支持 100W PD 的 USB-C DP 经 RTX 4060 输出，依赖实验性 NullMoth 驱动。雷电 4 DP 仍待验证。</li><li><strong>双系统</strong> · 分别确认 Windows 和 macOS 能启动，并保留 Windows 原有 EFI 的备份。</li></ul></section>
+<section id="dual-boot"><h2>Windows 双系统与恢复</h2><ol><li>在 Windows 中确认恢复密钥和数据备份可用，并记录目标磁盘的型号与容量。</li><li>在安装器里再次确认目标分区，然后再开始安装。保留现有 Windows 启动文件。</li><li>用 UEFI 启动菜单分别启动 Windows Boot Manager 和 OpenCore，一次验证一个系统。</li><li>若修改后无法启动，先用保留的 U 盘 EFI 试启动，再决定是否回退 BIOS 设置或恢复 EFI。</li></ol></section>
+<section id="verify"><h2>实机验收清单</h2><p>逐项测试后再勾选。清单随页面刷新重置。</p><ul class="guide-checklist"><li><label><input type="checkbox"> 冷启动、重启与 Windows 启动项</label></li><li><label><input type="checkbox"> 内屏、HDMI、USB-C DP 分别测试</label></li><li><label><input type="checkbox"> 扬声器、耳机、Wi-Fi 和蓝牙</label></li><li><label><input type="checkbox"> 触控板与 USB-A / USB-C 数据</label></li><li><label><input type="checkbox"> macOS 键盘亮度与 AuraPilot 灯效、电源锁</label></li></ul></section>
 <section id="troubleshoot"><h2>故障排查与维护</h2><details><summary>安装器里看不到 NVMe</summary><p>核对 VMD 和存储模式，并确认安装介质加载了对应的 EFI。更改存储设置前先确认 Windows 的恢复方案。</p></details><details><summary>开启雷电属性后发生重启循环</summary><p>项目记录中，雷电根端口的 <code>PCI-Thunderbolt = 1</code> 与 NullMoth 存在冲突。若启用后无法进入桌面，使用备份 EFI 启动并还原原根端口配置。</p></details><details><summary>触控板不稳定</summary><p>原项目使用中断模式。出现不稳定时，可参考技术档案中的 <code>-vi2c-force-polling</code> 备用配置。</p></details><p>更新 macOS 前保留当前可启动 EFI，先核对图形驱动与 USB 定制的版本兼容性。</p></section>
-<section id="references"><h2>参考资源</h2><div class="resources"><a href="./#downloads">项目下载</a><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/backup/README.md">技术档案</a><a href="https://dortania.github.io/OpenCore-Install-Guide/">OpenCore 指南</a><a href="https://github.com/Mochen-wu/AuraPilot-macOS">AuraPilot</a></div></section>
+<section id="references"><h2>参考资源</h2><div class="resources"><a href="./#downloads">项目下载</a><a href="archive.html">技术档案</a><a href="https://dortania.github.io/OpenCore-Install-Guide/">OpenCore 指南</a><a href="https://github.com/Mochen-wu/AuraPilot-macOS">AuraPilot</a></div></section>
 </article></div></main>
 <footer class="wrap"><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">Mochen-wu / G614JVR Hackintosh</a></footer>
+<dialog class="photo-viewer" aria-label="截图预览"><button type="button" aria-label="关闭图片">×</button><img alt=""></dialog>
 </body>
 </html>
