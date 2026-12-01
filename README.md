@@ -16,6 +16,10 @@
 | HDMI、USB-C DP（100W PD） | 经 RTX 4060 输出，依赖实验性驱动 |
 | 雷电 4 DP | 待验证 |
 
+## 键盘背光与 AuraPilot
+
+键盘 LED 背光已成功接入 macOS 的键盘亮度控制。日常调亮或调暗交给 macOS，氛围、灯效和 LED 电源锁管理则交给 [AuraPilot](https://github.com/Mochen-wu/AuraPilot-macOS)，体验类似 Windows 下的 G-Helper 或 Armoury Crate（奥创中心）。这样平时调亮度方便，想换灯效时再打开 AuraPilot 即可。
+
 ## 项目资源
 
 - [Sequoia USB 定制](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/G614JVR%20macOS%20Sequoia%20%20USB%E5%AE%9A%E5%88%B6.7z)

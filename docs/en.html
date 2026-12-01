@@ -12,7 +12,7 @@
 </head>
 <body>
 <div class="pointer-light" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="#top">G614JVR<span> / </span>Hackintosh</a><nav aria-label="Main navigation"><a href="#compat">Compatibility</a><a href="#downloads">Resources</a><a href="#setup">Setup notes</a><a href="#gallery">Screenshots</a><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">GitHub</a></nav><div class="preferences"><div class="locale" role="group" aria-label="Language"><a href="./" lang="zh-CN">中文</a><span aria-current="page">EN</span></div><label class="theme">Theme <select id="theme"><option value="pink">Sakura Pink</option><option value="lilac">Lavender</option><option value="blue">Glacier Blue</option><option value="dark">Graphite</option></select></label></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top">G614JVR<span> / </span>Hackintosh</a><nav aria-label="Main navigation"><a href="#compat">Compatibility</a><a href="#downloads">Resources</a><a href="#setup">Setup notes</a><a href="#gallery">Screenshots</a><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">GitHub</a><a href="#lighting">Lighting</a></nav><div class="preferences"><div class="locale" role="group" aria-label="Language"><a href="./" lang="zh-CN">中文</a><span aria-current="page">EN</span></div><label class="theme">Theme <select id="theme"><option value="pink">Sakura Pink</option><option value="lilac">Lavender</option><option value="blue">Glacier Blue</option><option value="dark">Graphite</option></select></label></div></div></header>
 <main id="top" class="wrap">
 <section class="hero">
 <div><p class="model">ROG STRIX G16 · G614JVR</p><h1>Strix G16<span>Hackintosh</span></h1><p class="lead">Explore how the i9-14900HX and OpenCore setup runs Sequoia and Tahoe, from the desktop to external displays.</p><div class="actions"><a class="button" href="#compat">Check compatibility</a><a class="button secondary" href="#downloads">Downloads &amp; setup</a></div></div>
@@ -32,6 +32,8 @@
 <details><summary>USB-C · 100W PD</summary><p>DisplayPort on this USB-C port is routed through the RTX 4060 and requires the experimental NullMoth driver.</p></details>
 <details><summary>Thunderbolt 4 · USB-C</summary><p>DisplayPort remains unverified. The technical notes also document a conflict between the Thunderbolt USB controller and NullMoth.</p></details>
 </div></section>
+<section id="lighting"><div class="setup"><div><h2>Keyboard backlight and AuraPilot</h2><p>The keyboard LED backlight now works with macOS’s built-in keyboard brightness controls. Use macOS to brighten or dim the keyboard, and use AuraPilot to customize ambient lighting and effects or manage the LED power lock, similar to G-Helper or Armoury Crate on Windows. This keeps everyday brightness adjustments in macOS and puts lighting customization in AuraPilot.</p></div><a class="button secondary" href="https://github.com/Mochen-wu/AuraPilot-macOS">View AuraPilot</a></div></section>
+
 <section id="downloads"><h2>Downloads &amp; setup</h2><p>Review the BIOS and compatibility notes before selecting the USB mapping for your macOS version.</p><div class="resources">
 <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/G614JVR%20macOS%20Sequoia%20%20USB%E5%AE%9A%E5%88%B6.7z">Sequoia USB mapping</a>
 <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/macOS%20Tahoe%2026%20%20USB%E5%AE%9A%E5%88%B6.zip">Tahoe USB mapping</a>
