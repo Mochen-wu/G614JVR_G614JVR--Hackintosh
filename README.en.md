@@ -8,7 +8,7 @@
 
 [Project website](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/en.html) · [Full technical notes](backup/README.en.md) · [Report an issue](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues)
 
-[<img src="%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" width="820" alt="macOS running on the G614JVR">](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/en.html#gallery)
+[<img src="assets/field-test/sy1.png" width="820" alt="macOS running on the G614JVR">](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/en.html#gallery)
 
 </div>
 

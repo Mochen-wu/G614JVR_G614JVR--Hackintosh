@@ -8,7 +8,7 @@
 
 [项目网站](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/) · [完整技术文档](backup/README.md) · [问题反馈](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues)
 
-[<img src="%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" width="820" alt="G614JVR 的 macOS 实机截图">](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/#gallery)
+[<img src="assets/field-test/sy1.png" width="820" alt="G614JVR 的 macOS 实机截图">](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/#gallery)
 
 </div>
 
