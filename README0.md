@@ -131,3 +131,7 @@ ROG Strix G16 G614JVR_G614JVR--Raptor Lake-HX-- i9-14900HX--Hackintosh
 ---
 
 *本仓库仅供学习与测试，请在符合当地法律法规的范围内使用。*
+
+## 键盘背光与 AuraPilot
+
+键盘 LED 背光已成功接入 macOS 的键盘亮度控制。日常调亮或调暗交给 macOS，氛围、灯效和 LED 电源锁管理则交给 [AuraPilot](https://github.com/Mochen-wu/AuraPilot-macOS)，体验类似 Windows 下的 G-Helper 或 Armoury Crate（奥创中心）。这样平时调亮度方便，想换灯效时再打开 AuraPilot 即可。

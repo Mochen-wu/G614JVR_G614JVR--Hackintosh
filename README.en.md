@@ -29,6 +29,10 @@ This project documents the OpenCore setup, hardware compatibility, and known iss
 | HDMI / USB-C DP (100W PD) | RTX 4060 | Requires the experimental NullMoth driver |
 | Thunderbolt 4 DisplayPort | USB-C | Display output unverified |
 
+## Keyboard backlight and AuraPilot
+
+The keyboard LED backlight now works with macOS’s built-in keyboard brightness controls. Use macOS to brighten or dim the keyboard, and use [AuraPilot](https://github.com/Mochen-wu/AuraPilot-macOS) to customize ambient lighting and effects or manage the LED power lock, similar to G-Helper or Armoury Crate on Windows. This keeps everyday brightness adjustments in macOS and puts lighting customization in AuraPilot.
+
 ## Downloads and setup
 
 | Resource | Archive |

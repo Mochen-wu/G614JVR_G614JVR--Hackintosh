@@ -30,6 +30,10 @@ The initial EFI was generated with the NullMoth `1401` Windows tool and refined 
 | Thunderbolt 4 DP | USB-C | Unverified |
 | HDMI and USB-C DP (100W PD) | RTX 4060 | Requires experimental NullMoth driver |
 
+## Keyboard backlight and AuraPilot
+
+The keyboard LED backlight now works with macOS’s built-in keyboard brightness controls. Use macOS to brighten or dim the keyboard, and use [AuraPilot](https://github.com/Mochen-wu/AuraPilot-macOS) to customize ambient lighting and effects or manage the LED power lock, similar to G-Helper or Armoury Crate on Windows. This keeps everyday brightness adjustments in macOS and puts lighting customization in AuraPilot.
+
 ## Versions and boot arguments
 
 - The original notes list Tahoe 26.7.3, OpenCore 0.9.x / 1.0.x, `MacBookPro16,2`, and pure UEFI. Check the EFI you are using for the exact OpenCore version.

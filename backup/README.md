@@ -30,6 +30,10 @@
 | 雷电 4 DP | USB-C | 待验证 |
 | HDMI 与 USB-C DP（100W PD） | RTX 4060 | 依赖实验性 NullMoth 驱动 |
 
+## 键盘背光与 AuraPilot
+
+键盘 LED 背光已成功接入 macOS 的键盘亮度控制。日常调亮或调暗交给 macOS，氛围、灯效和 LED 电源锁管理则交给 [AuraPilot](https://github.com/Mochen-wu/AuraPilot-macOS)，体验类似 Windows 下的 G-Helper 或 Armoury Crate（奥创中心）。这样平时调亮度方便，想换灯效时再打开 AuraPilot 即可。
+
 ## 版本与启动参数
 
 - 原版文档记录 Tahoe 26.7.3、OpenCore 0.9.x / 1.0.x、`MacBookPro16,2` 和纯 UEFI 启动。OpenCore 的具体版本以实际使用的 EFI 为准。
