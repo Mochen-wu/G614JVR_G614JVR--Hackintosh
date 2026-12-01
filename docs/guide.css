@@ -1,0 +1,14 @@
+.guide-intro { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.guide-intro h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); color: var(--accent); }
+.guide-intro .lead { max-width: 57ch; margin-bottom: 1.5rem; }
+.guide-intro .button { display: inline-block; }
+.guide-layout { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: clamp(1rem, 5vw, 4.5rem); padding-bottom: 2.5rem; }
+.guide-toc nav { display: flex; position: sticky; top: 1rem; flex-direction: column; align-items: stretch; gap: .45rem; width: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); }
+.guide-toc a { padding: .3rem .5rem; border-radius: .55rem; }
+.guide-toc a:hover { background: var(--glow); }
+.guide-content section { padding-block: 1.6rem; scroll-margin-top: .5rem; }
+.guide-content h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); margin-bottom: .6rem; }
+.guide-content details + details { margin-top: .6rem; }
+.guide-content li + li { margin-top: .45rem; }
+.guide-content code { overflow-wrap: anywhere; }
+@media (max-width: 690px) { .guide-layout { grid-template-columns: 1fr; } .guide-toc nav { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); } .guide-toc strong { grid-column: 1 / -1; } }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installation and maintenance guide · G614JVR Hackintosh</title>
+<meta name="description" content="G614JVR Hackintosh setup, BIOS, and troubleshooting notes">
+<link rel="alternate" hreflang="zh-CN" href="guide.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="theme.js" defer></script>
+<script src="effects.js" defer></script>
+</head>
+<body>
+<div class="pointer-light" aria-hidden="true"></div>
+<header><div class="wrap nav">
+<a class="brand" href="en.html">G614JVR<span> / </span>Hackintosh</a>
+<nav aria-label="Main navigation"><a href="en.html">Home</a><a href="en.html#compat">Compatibility</a><a href="en.html#downloads">Resources</a></nav>
+<div class="preferences"><div class="locale" role="group" aria-label="Language"><a href="guide.html" lang="zh-CN">中文</a><span aria-current="page">EN</span></div>
+<label class="theme">Theme <select id="theme"><option value="pink">Sakura Pink</option><option value="lilac">Lavender</option><option value="blue">Glacier Blue</option><option value="dark">Graphite</option></select></label></div>
+</div></header>
+<main class="wrap">
+<div class="guide-intro"><p class="model">ROG STRIX G16 · G614JVR</p><h1>Installation and maintenance guide</h1><p class="lead">Prepare OpenCore, check your BIOS, and verify graphics, USB and keyboard lighting after installation.</p><a class="button" href="#prepare">Start with preparation</a></div>
+<div class="guide-layout">
+<aside class="guide-toc"><nav aria-label="On this page"><strong>On this page</strong><a href="#prepare">Before you begin</a><a href="#bios">BIOS settings</a><a href="#install">Installation</a><a href="#after">Post-install checks</a><a href="#troubleshoot">Troubleshooting and maintenance</a><a href="#references">References</a></nav></aside>
+<article class="guide-content">
+<section id="prepare"><h2>Before you begin</h2><p>Confirm you have a <strong>ROG Strix G16 G614JVR</strong>. Back up your data, current EFI, and BIOS settings. If Windows uses BitLocker, save the recovery key before changing firmware settings.</p><p>Choose the Sequoia or Tahoe USB mapping for your target system. Prepare installation media and a complete EFI for this model separately.</p></section>
+<section id="bios"><h2>BIOS settings</h2><p>Press <kbd>F2</kbd> at power-on for BIOS or <kbd>Esc</kbd> for the boot menu. These settings come from the project notes. Verify that Windows still boots after any changes.</p><ul><li><strong>VMD</strong> · The project disables VMD so macOS can see the NVMe drive. Check the storage mode Windows currently uses before changing it.</li><li><strong>Secure Boot</strong> · The project uses <code>Other OS</code> to boot unsigned OpenCore.</li><li><strong>Above 4G Decoding</strong> · The NullMoth NVIDIA Metal setup relies on complete BAR mapping.</li></ul></section>
+<section id="install"><h2>Installation</h2><details open><summary>Prepare the installer USB and EFI</summary><p>Follow the OpenCore guide to create macOS installation media. Check the EFI’s ACPI files, drivers, kexts, and <code>config.plist</code>, and use the USB mapping for your target version.</p></details><details><summary>Test boot from USB</summary><p>Select the USB’s UEFI entry from the boot menu. In OpenCore, verify that the installer and expected target drive are visible before proceeding. Exit the installer if the target partition is unclear.</p></details><details><summary>Move the EFI after verification</summary><p>After the first successful boot, test the keyboard, trackpad, display, and USB. Once booting is reliable, follow the OpenCore guide to move the EFI and keep the USB as a recovery option.</p></details></section>
+<section id="after"><h2>Post-install checks</h2><ul><li><strong>SMBIOS</strong> · Generate your own Serial, MLB, and ROM before signing in to Apple services.</li><li><strong>Keyboard lighting</strong> · macOS controls backlight brightness. AuraPilot handles ambient lighting, effects, and the LED power lock.</li><li><strong>External displays</strong> · HDMI and USB-C DisplayPort (100W PD) use the RTX 4060 and require the experimental NullMoth driver. Thunderbolt 4 DisplayPort remains unverified.</li><li><strong>Dual boot</strong> · Verify Windows and macOS each boot and keep a backup of the original Windows EFI.</li></ul></section>
+<section id="troubleshoot"><h2>Troubleshooting and maintenance</h2><details><summary>NVMe is missing from the installer</summary><p>Check VMD and the storage mode, and confirm the installer is booting with the intended EFI. Before changing storage settings, make sure you can recover Windows.</p></details><details><summary>Boot loop after enabling the Thunderbolt property</summary><p>The project records a conflict between <code>PCI-Thunderbolt = 1</code> on the Thunderbolt root port and NullMoth. If the desktop fails to load after enabling it, boot with the backup EFI and restore the original root-port settings.</p></details><details><summary>The trackpad is unstable</summary><p>The original setup uses interrupt mode. If the trackpad is unstable, see the technical notes for the <code>-vi2c-force-polling</code> fallback.</p></details><p>Before updating macOS, keep a bootable copy of your EFI and check graphics driver and USB mapping compatibility.</p></section>
+<section id="references"><h2>References</h2><div class="resources"><a href="en.html#downloads">Project downloads</a><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/backup/README.en.md">Technical notes</a><a href="https://dortania.github.io/OpenCore-Install-Guide/">OpenCore guide</a><a href="https://github.com/Mochen-wu/AuraPilot-macOS">AuraPilot</a></div></section>
+</article></div></main>
+<footer class="wrap"><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">Mochen-wu / G614JVR Hackintosh</a></footer>
+</body>
+</html>
