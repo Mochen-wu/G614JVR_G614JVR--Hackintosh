@@ -1,0 +1,100 @@
+# G614JVR · Technical archive
+
+[简体中文](README.md) · **English** · [Project README](../README.en.md) · [Original snapshot](README.original.md)
+
+## Overview
+
+This OpenCore EFI targets the **ASUS ROG Strix G16 G614JVR** with Intel Raptor Lake-HX (Core i9-14900HX). The original notes cover macOS Sequoia 15.8 through Tahoe 26.7.3 in pure UEFI mode.
+
+The initial EFI was generated with the NullMoth `1401` Windows tool and refined with [bilijp153](https://github.com/bilijp153).
+
+> [!NOTE]
+> The community-maintained NVIDIA Metal driver for the RTX 4060 is experimental, and stability is unconfirmed. A Thunderbolt 4 AMD eGPU remains an untested possibility because the original project lacked the hardware to test it.
+
+## Hardware compatibility
+
+| Component | Hardware / driver | Status |
+| --- | --- | --- |
+| Motherboard | G614JVR · HM770 | Working |
+| CPU | i9-14900HX · 8P + 16E / 32 threads | Requires hybrid core patches |
+| Memory | DDR5 | Working; configuration depends on SKU |
+| iGPU | Intel UHD · WhateverXe | Reported working |
+| dGPU | RTX 4060 Laptop · NullMoth Metal v3.1 | Experimental |
+| Audio | Realtek HDA | Speakers and headphones; layouts 21, 22, 28, 66, 99 |
+| Ethernet | RTL8111 · RealtekRTL8111.kext | Working |
+| Wi-Fi and Bluetooth | Intel AX211 · OpenIntelWireless / itlwm | Working |
+| Storage | PCIe 4.0 NVMe | Windows / macOS dual boot |
+| Keyboard and trackpad | ASUF1416 / N-KeyBlocker.kext | Working; patch addresses repeated enumeration |
+| Touch NumberPad | G533 · AuraPilot | Reported working |
+| Battery | EC | Battery readings available |
+| Thunderbolt 4 DP | USB-C | Unverified |
+| HDMI and USB-C DP (100W PD) | RTX 4060 | Requires experimental NullMoth driver |
+
+## Versions and boot arguments
+
+- The original notes list Tahoe 26.7.3, OpenCore 0.9.x / 1.0.x, `MacBookPro16,2`, and pure UEFI. Check the EFI you are using for the exact OpenCore version.
+- Generate your own SMBIOS Serial, MLB, and ROM values. Reusing someone else’s values can disrupt iMessage, FaceTime, and other Apple services.
+- Add `nvrmacpibl=1` if you need discrete GPU backlight control.
+- The trackpad uses interrupt mode by default. If it becomes unstable, add `-vi2c-force-polling` to force polling.
+
+## BIOS and pre-installation checks
+
+**Press `F2` at power-on for BIOS or `Esc` for the boot menu.** After changing BIOS settings, boot Windows once to verify the existing boot chain.
+
+> [!IMPORTANT]
+> Installation affects the target partition. Back up your data and EFI first. If Windows uses BitLocker, save the recovery key or suspend BitLocker before changing Secure Boot.
+
+| Setting | State | Reason |
+| --- | --- | --- |
+| VMD | Disabled | Lets macOS enumerate NVMe. The original configuration uses AHCI mode. |
+| Secure Boot | Disabled (`Other OS`) | Allows unsigned OpenCore to boot. |
+| Above 4G Decoding | Enabled | NullMoth NVIDIA Metal needs complete BAR mapping. |
+
+The original project notes that firmware on the relevant Intel ROG laptops may omit controls for Resizable BAR and CSM.
+
+## Thunderbolt USB controller and NullMoth
+
+macOS treats the Maple Ridge XHCI USB controller (`8086:1135`) on the Thunderbolt chain as an ejectable PCIe device. The menu-bar item offers two Eject entries. Using it disconnects the entire Thunderbolt chain and its USB devices.
+
+Add a `DeviceProperties` entry to a bridge on the Thunderbolt chain. The original example uses RP25 at `PciRoot(0x0)/Pci(0x1A,0x0)` with the numeric property `PCI-Thunderbolt = 1`. The controller is then published as `IOPCITunnelCompatible = Yes`, and the menu item disappears. The original project verified 10 Gbps using an RTL9210 bridge.
+
+> [!WARNING]
+> This property conflicts with NullMoth on this machine. Setting it on the root port changes how `IOPCIFamily` allocates 64-bit prefetchable MMIO windows. On this machine with a PCIe x8 dGPU, the original project recorded six boot loops without reaching WindowServer.
+
+```text
+NVRM: _sysCreateOs: RM Access Sys Cap creation failed: 0x56
+```
+
+To keep NullMoth working, keep the original root-port settings. A menu-bar manager can hide the icon. Use Finder or `diskutil eject` to eject drives.
+
+## Screenshots
+
+<div align="center">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" width="45%" alt="G614JVR screenshot 7">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png" width="45%" alt="G614JVR screenshot 1">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%882.png" width="45%" alt="G614JVR screenshot 2">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%883.png" width="45%" alt="G614JVR screenshot 3">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%884.png" width="45%" alt="G614JVR screenshot 4">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%885.png" width="45%" alt="G614JVR screenshot 5">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%886.png" width="45%" alt="G614JVR screenshot 6">
+  <img src="../%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%888.png" width="45%" alt="G614JVR screenshot 8">
+</div>
+
+## Credits and license
+
+For technical research and education. Follow local laws and the relevant vendor agreements. This project is provided without warranty. See the [repository license](../LICENSE).
+
+Project credits
+
+- [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)
+- [OpenIntelWireless](https://github.com/OpenIntelWireless)
+- [NullMoth nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)
+- [NullMoth 1401 Toolchain](https://github.com/nullmoth/1401)
+- [itlwm](https://github.com/laobamac/itlwm/releases)
+- [b00t0x · WhateverXe Series](https://github.com/b00t0x)
+- [Mochen-wu · WhateverXe-G614JVR](https://github.com/Mochen-wu/WhateverXe-G614JVR)
+- [Mochen-wu · N-key Reset Driver](https://github.com/Mochen-wu/N-key-infinite-enumeration-reset-malfunction)
+- [AuraPilot / Mac-asus-numberpad-driver](https://github.com/Mochen-wu/AuraPilot-macOS)
+- [asus-linux-drivers asus-numberpad-driver](https://github.com/asus-linux-drivers/asus-numberpad-driver)
+- [Dortania OpenCore Guide](https://dortania.github.io/)
+- [极光呆呆脑 (bilijp153)](https://github.com/bilijp153)

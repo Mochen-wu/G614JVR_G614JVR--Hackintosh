@@ -6,7 +6,7 @@
 
 [简体中文](README.md) · **English**
 
-[Project website](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/en.html) · [Full technical notes](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md) · [Report an issue](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues)
+[Project website](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/en.html) · [Full technical notes](backup/README.en.md) · [Report an issue](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues)
 
 [<img src="%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" width="820" alt="macOS running on the G614JVR">](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/en.html#gallery)
 
@@ -38,12 +38,12 @@ This project documents the OpenCore setup, hardware compatibility, and known iss
 | Tahoe Thunderbolt USB port mapping | [ZIP](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/win%E4%B8%8B%E5%AE%9A%E5%88%B6%E5%B8%A6%E9%9B%B7%E7%94%B5%E6%8E%A7%E5%88%B6%E5%99%A8%3A%E7%B2%BE%E7%BB%86%E8%AE%BE%E7%BD%AE%E7%AB%AF%E5%8F%A3%E9%80%82%E7%94%A8%E4%BA%8ETahoe.zip) |
 | Android USB tethering add-on | [ZIP](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/%E9%BB%91%E6%9E%9C%E5%AE%89%E5%8D%93USB%E7%83%AD%E7%82%B9.zip) |
 
-1. Read the [BIOS and OpenCore notes](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md) before preparing your installation media.
+1. Read the [BIOS and OpenCore notes](backup/README.en.md) before preparing your installation media.
 2. Pick the USB mapping for your macOS version. Review the documented Thunderbolt controller conflict if you plan to use NullMoth.
 3. Generate your own SMBIOS identifiers before signing in to Apple services.
 
 ## Credits and license
 
-Thanks to the OpenCore, WhateverXe, OpenIntelWireless, and NullMoth projects, and to [bilijp153](https://github.com/bilijp153) for testing and tuning. The [technical notes](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md) contain the full credits.
+Thanks to the OpenCore, WhateverXe, OpenIntelWireless, and NullMoth projects, and to [bilijp153](https://github.com/bilijp153) for testing and tuning. The [technical notes](backup/README.en.md) contain the full credits.
 
 [MIT License](LICENSE)

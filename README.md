@@ -6,7 +6,7 @@
 
 **简体中文** · [English](README.en.md)
 
-[项目网站](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/) · [完整技术文档](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md) · [问题反馈](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues)
+[项目网站](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/) · [完整技术文档](backup/README.md) · [问题反馈](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues)
 
 [<img src="%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" width="820" alt="G614JVR 的 macOS 实机截图">](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/#gallery)
 
@@ -38,12 +38,12 @@
 | Tahoe 雷电 USB 端口定制 | [ZIP](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/win%E4%B8%8B%E5%AE%9A%E5%88%B6%E5%B8%A6%E9%9B%B7%E7%94%B5%E6%8E%A7%E5%88%B6%E5%99%A8%3A%E7%B2%BE%E7%BB%86%E8%AE%BE%E7%BD%AE%E7%AB%AF%E5%8F%A3%E9%80%82%E7%94%A8%E4%BA%8ETahoe.zip) |
 | 安卓 USB 热点附件 | [ZIP](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/%E9%BB%91%E6%9E%9C%E5%AE%89%E5%8D%93USB%E7%83%AD%E7%82%B9.zip) |
 
-1. 制作安装介质前，先阅读 [BIOS 和 OpenCore 配置说明](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md)。
+1. 制作安装介质前，先阅读 [BIOS 和 OpenCore 配置说明](backup/README.md)。
 2. 选择对应系统的 USB 定制包。计划使用 NullMoth 时，请先查看技术文档中的雷电控制器冲突记录。
 3. 登录 Apple 服务前，请自行生成 SMBIOS 标识。
 
 ## 鸣谢与许可
 
-感谢 OpenCore、WhateverXe、OpenIntelWireless、NullMoth 项目，以及参与测试和调试的 [极光呆呆脑（bilijp153）](https://github.com/bilijp153)。完整鸣谢见[技术文档](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md)。
+感谢 OpenCore、WhateverXe、OpenIntelWireless、NullMoth 项目，以及参与测试和调试的 [极光呆呆脑（bilijp153）](https://github.com/bilijp153)。完整鸣谢见[技术文档](backup/README.md)。
 
 [MIT License](LICENSE)
