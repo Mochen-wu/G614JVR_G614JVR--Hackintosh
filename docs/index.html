@@ -7,14 +7,18 @@
 <title>枪神 8 · Hackintosh 实测档案</title>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
+<script src="effects.js" defer></script>
+<link rel="alternate" hreflang="en" href="en.html">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top">G614JVR<span> / </span>Hackintosh</a><nav aria-label="主导航"><a href="#compat">兼容性</a><a href="#downloads">资源</a><a href="#gallery">截图</a><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">GitHub</a></nav><label class="theme">主题 <select id="theme"><option value="pink">樱花粉</option><option value="lilac">薰衣草紫</option><option value="blue">冰川蓝</option><option value="dark">石墨黑</option></select></label></div></header>
+<div class="pointer-light" aria-hidden="true"></div>
+<header><div class="wrap nav"><a class="brand" href="#top">G614JVR<span> / </span>Hackintosh</a><nav aria-label="主导航"><a href="#compat">兼容性</a><a href="#downloads">资源</a><a href="#setup">安装说明</a><a href="#gallery">截图</a><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh">GitHub</a></nav><div class="preferences"><div class="locale" role="group" aria-label="语言"><span aria-current="page">中文</span><a href="en.html" lang="en">EN</a></div><label class="theme">主题 <select id="theme"><option value="pink">樱花粉</option><option value="lilac">薰衣草紫</option><option value="blue">冰川蓝</option><option value="dark">石墨黑</option></select></label></div></div></header>
 <main id="top" class="wrap">
 <section class="hero">
 <div><p class="model">ROG STRIX G16 · G614JVR</p><h1>枪神 8<span>Hackintosh</span></h1><p class="lead">从实机桌面到外接显示，记录 i9-14900HX 与 OpenCore 在 Sequoia 和 Tahoe 上的适配进展。</p><div class="actions"><a class="button" href="#compat">查看兼容性</a><a class="button secondary" href="#downloads">下载与安装</a></div></div>
 <figure class="showcase"><div class="frame-bar"><i></i><i></i><i></i><span>G614JVR · macOS 实机</span></div><a href="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png"><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png" alt="枪神 8 项目 macOS 实机截图"></a></figure>
 </section>
+<ul class="specs" aria-label="设备配置"><li><strong>G614JVR</strong><span>ROG Strix G16</span></li><li><strong>i9-14900HX</strong><span>Intel Core</span></li><li><strong>Sequoia / Tahoe</strong><span>macOS · OpenCore</span></li></ul>
 <section id="compat"><h2>硬件兼容性</h2><p>状态来自项目 README。RTX 4060 Metal 为实验方案，外接显示依赖显卡与端口的组合。</p>
 <div class="table"><table><thead><tr><th scope="col">组件</th><th scope="col">状态</th><th scope="col">条件</th></tr></thead><tbody>
 <tr><th scope="row">Intel UHD 核显</th><td>项目记录可用</td><td>WhateverXe</td></tr>
@@ -34,6 +38,7 @@
 <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/win%E4%B8%8B%E5%AE%9A%E5%88%B6%E5%B8%A6%E9%9B%B7%E7%94%B5%E6%8E%A7%E5%88%B6%E5%99%A8%3A%E7%B2%BE%E7%BB%86%E8%AE%BE%E7%BD%AE%E7%AB%AF%E5%8F%A3%E9%80%82%E7%94%A8%E4%BA%8ETahoe.zip">Tahoe 雷电端口定制</a>
 <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/%E9%BB%91%E6%9E%9C%E5%AE%89%E5%8D%93USB%E7%83%AD%E7%82%B9.zip">安卓 USB 热点附件</a>
 </div><p><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md">原始技术文档</a> · <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/releases">GitHub Releases</a> · <a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/issues">反馈问题</a></p></section>
+<section id="setup"><div class="setup"><div><h2>安装前准备</h2><p>备份数据和 EFI，记录当前 BIOS 设置。启用了 BitLocker 的 Windows 请先保管好恢复密钥。</p><p>选择对应的 USB 定制包，并在原始技术文档中核对图形驱动、端口与 SMBIOS 说明。</p></div><a class="button secondary" href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/d7e83cc9c06a87cbcf9d9bc95f0f9454f3e076f3/README.md">原始技术文档</a></div></section>
 <section id="gallery"><h2>实机截图</h2><div class="gallery">
 <a href="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png"><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png" loading="lazy" alt="项目实机截图 1"></a>
 <a href="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%882.png"><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%882.png" loading="lazy" alt="项目实机截图 2"></a>
