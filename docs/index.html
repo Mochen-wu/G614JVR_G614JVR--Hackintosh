@@ -11,7 +11,39 @@
 <link rel="alternate" hreflang="en" href="en.html">
 <link rel="stylesheet" href="assets/guide-interactions-v2.css">
 <script src="assets/guide-interactions-v2.js" defer></script>
-</head>
+<style>.hero-controls:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.65rem;padding-top:.65rem}.hero-controls button{border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;background:var(--panel);color:var(--accent);font:inherit;cursor:pointer}.showcase>a{display:block;aspect-ratio:16/10}.showcase>a img{height:100%;object-fit:contain}</style><script>
+document.addEventListener('DOMContentLoaded', () => {
+  const controls = document.querySelector('.hero-controls');
+  const link = document.querySelector('.showcase > a');
+  const picture = link.querySelector('img');
+  const position = controls.querySelector('span');
+  const toggle = controls.querySelector('[data-toggle]');
+  const urls = [1, 2, 3].map(number => new URL('sy' + number + '.png', picture.src).href);
+  urls.slice(1).forEach(url => { new Image().src = url; });
+  let index = 0;
+  let timer;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(step) {
+    index = (index + step + urls.length) % urls.length;
+    picture.src = urls[index];
+    link.href = urls[index];
+    position.textContent = (index + 1) + ' / ' + urls.length;
+  }
+  function restart() {
+    clearInterval(timer);
+    toggle.textContent = playing ? toggle.dataset.pause : toggle.dataset.play;
+    if (playing && !document.hidden) timer = setInterval(() => {
+      if (!document.querySelector('.photo-viewer[open]')) show(1);
+    }, 2000);
+  }
+  controls.querySelector('[data-prev]').onclick = () => { show(-1); restart(); };
+  controls.querySelector('[data-next]').onclick = () => { show(1); restart(); };
+  toggle.onclick = () => { playing = !playing; restart(); };
+  document.addEventListener('visibilitychange', restart);
+  controls.hidden = false;
+  restart();
+});
+</script></head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
 <div class="pointer-light" aria-hidden="true"></div>
@@ -19,7 +51,7 @@
 <main id="top" class="wrap">
 <section class="hero">
 <div><p class="model">ROG STRIX G16 · G614JVR</p><h1>枪神 8<span>Hackintosh</span></h1><p class="lead">从实机桌面到外接显示，记录 i9-14900HX 与 OpenCore 在 Sequoia 和 Tahoe 上的适配进展。</p><div class="actions"><a class="button" href="#compat">查看兼容性</a><a class="button secondary" href="#downloads">下载与安装</a></div></div>
-<figure class="showcase"><div class="frame-bar"><i></i><i></i><i></i><span>G614JVR · macOS 实机</span></div><a href="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png"><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png" alt="枪神 8 项目 macOS 实机截图"></a></figure>
+<figure class="showcase"><div class="frame-bar"><i></i><i></i><i></i><span>G614JVR · macOS 实机</span></div><a href="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/assets/field-test/sy1.png"><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/assets/field-test/sy1.png" alt="枪神 8 项目 macOS 实机截图"></a><div class="hero-controls" hidden><button type="button" data-prev aria-label="上一张">‹</button><span>1 / 3</span><button type="button" data-next aria-label="下一张">›</button><button type="button" data-toggle data-pause="暂停" data-play="播放">暂停</button></div></figure>
 </section>
 <ul class="specs" aria-label="设备配置"><li><strong>G614JVR</strong><span>ROG Strix G16</span></li><li><strong>i9-14900HX</strong><span>Intel Core</span></li><li><strong>Sequoia / Tahoe</strong><span>macOS · OpenCore</span></li></ul>
 <section id="compat"><h2>硬件兼容性</h2><p>状态来自项目 README。RTX 4060 Metal 为实验方案，外接显示依赖显卡与端口的组合。</p>
