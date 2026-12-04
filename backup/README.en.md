@@ -56,7 +56,9 @@ The keyboard LED backlight now works with macOS’s built-in keyboard brightness
 
 The original project notes that firmware on the relevant Intel ROG laptops may omit controls for Resizable BAR and CSM.
 
-## Thunderbolt USB controller and NullMoth
+## Thunderbolt 4
+
+### Removing the ejectable flag prevents booting with NullMoth
 
 macOS treats the Maple Ridge XHCI USB controller (`8086:1135`) on the Thunderbolt chain as an ejectable PCIe device. The menu-bar item offers two Eject entries. Using it disconnects the entire Thunderbolt chain and its USB devices.
 
@@ -70,6 +72,14 @@ NVRM: _sysCreateOs: RM Access Sys Cap creation failed: 0x56
 ```
 
 To keep NullMoth working, keep the original root-port settings. A menu-bar manager can hide the icon. Use Finder or `diskutil eject` to eject drives.
+
+### NHI driver loaded
+
+The Thunderbolt NHI driver loaded successfully. Thunderbolt peripherals still need to be tested on real hardware. Testing is limited by the equipment currently available, so this is the extent of the current verification.
+
+![Thunderbolt NHI screenshot 1](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-1.png)
+![Thunderbolt NHI screenshot 2](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-2.png)
+![Thunderbolt NHI screenshot 3](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-3.png)
 
 ## Screenshots
 

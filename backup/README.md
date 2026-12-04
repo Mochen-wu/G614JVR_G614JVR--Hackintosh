@@ -56,7 +56,9 @@
 
 原项目记录，相关 Intel ROG 笔记本的固件界面可能没有 Resizable BAR 或 CSM 开关。
 
-## 雷电 USB 控制器与 NullMoth
+## 雷电 4
+
+### 移除弹出标记与 NullMoth 冲突，导致无法开机
 
 macOS 会将雷电上的 Maple Ridge XHCI USB 控制器（`8086:1135`）识别为可弹出的 PCIe 设备。菜单栏会出现两个“弹出”选项，误操作会断开整条雷电链及其 USB 设备。
 
@@ -70,6 +72,14 @@ NVRM: _sysCreateOs: RM Access Sys Cap creation failed: 0x56
 ```
 
 需要保留 NullMoth 时，请保留原根端口配置。可用菜单栏管理工具隐藏图标，并通过 Finder 或 `diskutil eject` 弹出磁盘。
+
+### NHI 驱动已成功加载
+
+雷电 NHI 驱动已成功加载。雷电外设能否正常工作仍需实机验证，目前条件不足，先记录到驱动加载成功这一步。
+
+![雷电 NHI 实机截图 1](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-1.png)
+![雷电 NHI 实机截图 2](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-2.png)
+![雷电 NHI 实机截图 3](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-3.png)
 
 ## 实机截图
 
