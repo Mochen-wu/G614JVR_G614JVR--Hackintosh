@@ -24,7 +24,7 @@
 </div></header>
 <main class="wrap">
 <div class="archive-header"><div><p class="model">ROG STRIX G16 · G614JVR</p><h1>技术档案</h1><p class="lead">按章节查阅这台机器的硬件适配、固件、灯光与雷电实测记录。</p><a href="https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/backup/README.original.md">原始 Markdown</a></div><img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" alt=""></div>
-<div class="guide-layout"><aside class="guide-toc"><nav aria-label="章节目录"><strong>章节目录</strong><a href="#overview">项目概览</a><a href="#compatibility">硬件兼容性</a><a href="#lighting">键盘背光与 AuraPilot</a><a href="#versions">版本与启动参数</a><a href="#bios">BIOS 与安装前准备</a><a href="#thunderbolt">雷电 USB 控制器与 NullMoth</a><a href="#screenshots">实机截图</a><a href="#credits">鸣谢与许可</a></nav></aside>
+<div class="guide-layout"><aside class="guide-toc"><nav aria-label="章节目录"><strong>章节目录</strong><a href="#overview">项目概览</a><a href="#compatibility">硬件兼容性</a><a href="#lighting">键盘背光与 AuraPilot</a><a href="#versions">版本与启动参数</a><a href="#bios">BIOS 与安装前准备</a><a href="#thunderbolt">雷电 4</a><a href="#screenshots">实机截图</a><a href="#credits">鸣谢与许可</a></nav></aside>
 <div><article class="guide-content archive-content"><section id="overview"><h2>项目概览</h2><p>这套 OpenCore EFI 面向 <strong>ASUS ROG Strix G16 G614JVR（枪神 8）</strong>，平台为 Intel Raptor Lake-HX（Core i9-14900HX）。原始记录覆盖 macOS Sequoia 15.8 至 Tahoe 26.7.3，采用纯 UEFI 启动。</p>
 <p>初始 EFI 由 NullMoth <code>1401</code> Windows 工具生成，由项目维护者与 <a href="https://github.com/bilijp153">极光呆呆脑（bilijp153）</a> 一起调试。</p>
 <blockquote>
@@ -146,7 +146,7 @@ RTX 4060 的 NVIDIA Metal 驱动由社区维护，属于实验性方案，稳定
 </tr>
 </tbody>
 </table></div>
-<p>原项目记录，相关 Intel ROG 笔记本的固件界面可能没有 Resizable BAR 或 CSM 开关。</p></section><section id="thunderbolt"><h2>雷电 USB 控制器与 NullMoth</h2><p>macOS 会将雷电上的 Maple Ridge XHCI USB 控制器（<code>8086:1135</code>）识别为可弹出的 PCIe 设备。菜单栏会出现两个“弹出”选项，误操作会断开整条雷电链及其 USB 设备。</p>
+<p>原项目记录，相关 Intel ROG 笔记本的固件界面可能没有 Resizable BAR 或 CSM 开关。</p></section><section id="thunderbolt"><h2>雷电 4</h2><h3>移除弹出标记与 NullMoth 冲突，导致无法开机</h3><p>macOS 会将雷电上的 Maple Ridge XHCI USB 控制器（<code>8086:1135</code>）识别为可弹出的 PCIe 设备。菜单栏会出现两个“弹出”选项，误操作会断开整条雷电链及其 USB 设备。</p>
 <p>在雷电链的桥设备上注入 <code>DeviceProperties</code>。原项目以 RP25 的 <code>PciRoot(0x0)/Pci(0x1A,0x0)</code> 为例，添加数值型 <code>PCI-Thunderbolt = 1</code>。控制器随后以 <code>IOPCITunnelCompatible = Yes</code> 发布，菜单栏图标消失。原项目用 RTL9210 桥接器实测达到 10 Gbps。</p>
 <blockquote>
 <p>[!WARNING]
@@ -154,7 +154,7 @@ RTX 4060 的 NVIDIA Metal 驱动由社区维护，属于实验性方案，稳定
 </blockquote>
 <pre><code class="language-text">NVRM: _sysCreateOs: RM Access Sys Cap creation failed: 0x56
 </code></pre>
-<p>需要保留 NullMoth 时，请保留原根端口配置。可用菜单栏管理工具隐藏图标，并通过 Finder 或 <code>diskutil eject</code> 弹出磁盘。</p></section><section id="screenshots"><h2>实机截图</h2><div class="archive-photos">
+<p>需要保留 NullMoth 时，请保留原根端口配置。可用菜单栏管理工具隐藏图标，并通过 Finder 或 <code>diskutil eject</code> 弹出磁盘。</p><h3>NHI 驱动已成功加载</h3><p>雷电 NHI 驱动已成功加载。雷电外设能否正常工作仍需实机验证，目前条件不足，先记录到驱动加载成功这一步。</p><div class="archive-photos"><img src="assets/thunderbolt4-1.png" alt="雷电 NHI 实机截图 1" loading="lazy"><img src="assets/thunderbolt4-2.png" alt="雷电 NHI 实机截图 2" loading="lazy"><img src="assets/thunderbolt4-3.png" alt="雷电 NHI 实机截图 3" loading="lazy"></div></section><section id="screenshots"><h2>实机截图</h2><div class="archive-photos">
   <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%887.png" loading="lazy" alt="G614JVR 实机截图 7">
   <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%881.png" loading="lazy" alt="G614JVR 实机截图 1">
   <img src="https://raw.githubusercontent.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/main/%E9%A2%84%E8%A7%88%E5%9B%BE/%E9%A2%84%E8%A7%882.png" loading="lazy" alt="G614JVR 实机截图 2">
