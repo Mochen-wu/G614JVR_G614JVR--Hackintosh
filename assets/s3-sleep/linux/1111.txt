@@ -1,0 +1,56 @@
+
+sudo bash /mnt/f/ubuntu-sleep/precise-setup.sh
+# 合盖 / sudo systemctl suspend，唤醒后
+sudo bash /mnt/f/ubuntu-sleep/sleep-report.sh
+echo deep | sudo tee /sys/power/mem_sleep; echo mem | sudo tee /sys/power/state
+
+ubuntu@ubuntu:~$ echo deep | sudo tee /sys/power/mem_sleep; echo mem | sudo tee /sys/power/state
+deep
+mem
+
+
+ubuntu@ubuntu:~$ sudo mount -t ntfs3 /dev/nvme0n1p5 /mnt/f
+mount: /mnt/f: mount point does not exist.
+       dmesg(1) may have more information after failed mount system call.
+ubuntu@ubuntu:~$ cat '/run/media/ubuntu/BEIXUN EFI/sleep2.sh' 
+#!/bin/bash
+# 睡眠诊断 v2 —— LF 换行版
+# 原 txt.txt.sh 是 CRLF，每行末尾 \r 被 bash 当成命令的一部分，故大量报错
+# 用法：bash "/run/media/ubuntu/BEIXUN EFI/sleep2.sh"
+OUT="/run/media/ubuntu/BEIXUN EFI/sleep2.log"
+exec > "$OUT" 2>&1
+echo "===== $(date) ====="
+
+echo "===== 1. /sys/power/mem_sleep  [关键: 有没有 deep=S3] ====="
+cat /sys/power/mem_sleep 2>&1
+
+echo "===== 2. /sys/power/state ====="
+cat /sys/power/state 2>&1
+
+echo "===== 3. 当前 suspend 机制确认 ====="
+grep -H . /sys/power/mem_sleep 2>&1
+
+echo "===== 4. ACPI 唤醒设备表 /proc/acpi/wakeup ====="
+cat /proc/acpi/wakeup 2>&1
+
+echo "===== 5. 唤醒源统计 wakeup_sources ====="
+sudo cat /sys/kernel/debug/wakeup_sources 2>&1 | head -50
+
+echo "===== 6. 本次启动 suspend/resume 内核日志 ====="
+sudo dmesg 2>&1 | grep -iE "suspend|resume|PM:|wakeup|sleep state|Freezing|Thawing|Low-power" | tail -80
+
+echo "===== 7. 上次启动的 suspend/resume ====="
+sudo journalctl -b -1 --no-pager 2>&1 | grep -iE "suspend|resume|PM:|wakeup|Low-power" | tail -40
+
+echo "===== 8. 显卡与 PCI 概要 ====="
+lspci -nnk 2>&1 | grep -iE -A2 "vga|3d|display" | head -30
+
+echo "===== 9. 内核参数中的睡眠相关项 ====="
+cat /proc/cmdline 2>&1
+
+echo "===== DONE -> $OUT ====="
+ubuntu@ubuntu:~$ 
+
+
+
+

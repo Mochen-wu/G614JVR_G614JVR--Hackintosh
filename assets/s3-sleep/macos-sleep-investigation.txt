@@ -1,0 +1,31 @@
+ASUS ROG G614JVR｜macOS 睡眠唤醒重启排查
+2026-12-05 至 2026-12-06，北京时间 UTC+8
+
+机器：i9-14900HX、Intel UHD 8086:A788、RTX 4060；BIOS 322。
+系统：macOS Tahoe 26.7.3（25G342），OpenCore。Linux 对照使用 Ubuntu Live。
+结果：Linux 能完成 S3；macOS 多次在睡眠后重新开机，根因尚未定位。
+
+一、macOS 复现与对照
+
+• 12 月 5 日 22:42:28 软件睡眠，键盘唤醒后 22:43:22 开机。22:46:38 再测，短按电源键后 22:49:10 开机。两次均缺少正常唤醒记录，并报 Sleep Wake failure in EFI，0x0000001F。
+• RTC 写入：确认 RTCMemoryFixup 1.0.7 已加载、rtcfx_exclude=0E-FF 已进入启动参数。23:03:50 睡眠，23:04:38 开机，这轮无新失败码。单独启用原有 RTC IRQ 8 ACPI 补丁后，23:34:35 睡眠、23:37:29 开机，仍报 0x1F。两项测试设置均已撤回。
+• ACPI 系统识别：成对停用 _OSI → XOSI 和 SSDT-XOSI 后，触控板工作异常，23:14:32 睡眠、23:15:27 开机，仍报 0x1F。已恢复 XOSI。
+• 熄屏与系统睡眠：启用 S3→S5、ForceShut 及配套重命名时，有一轮只熄屏再亮起，系统睡眠计数为 0，内核记录 kPMPCIUnsupported。关闭这组后，能记录进入系统睡眠，但之后重新开机。部分尝试另有 0x3405F9000000012（Informing clients about upcoming changes），与 0x1F 分开记录。
+• USB 映射：主板 xHCI 8086:7a60 与雷电 xHCI 8086:1135 均绑定 AppleUSBXHCIPCI。主板上的 N-KEY、摄像头、蓝牙均实查为 UsbConnector=255；鼠标端口为 3。USBMap 已启用，XhciPortLimit 关闭。锁定 BIOS 外接接口时，曾观察到摄像头和鼠标未枚举，雷电 NHI 与 xHCI 仍在。
+• 雷电弹出：12 月 6 日 00:50:31 和 01:20:25，内核确认睡前移除 8086:1134（NHI）及 8086:1135（xHCI）。两轮随后仍重新开机并报 0x1F。最新已核对记录为 01:20:47 入睡、01:22:32 开机、01:22:33 报错。系统移除设备不等于控制器已物理断电。
+• 雷电驱动：12 月 4 日与 12 月 6 日各有一份 IOThunderboltFamily 9.3.3 panic，两次调用栈在该驱动内的偏移一致。报告中的 Last Sleep 为零，因此把它作为独立的驱动崩溃记录。同样出现过一轮 NHI/HAL 睡眠回调耗时约 42/46 秒。
+• 雷电屏蔽：两版 RP25 Link Disable SSDT 均未让两个 PCI 设备从开机枚举中消失，已撤回。只读探针读到 TBD3=nonzero、PXP/PSTA 缺失；原厂 RplSBTbt 加载时报 RP25 AE_NOT_FOUND。尝试提前声明 RP25 后出现启动禁行符号，补丁已撤回。可见 BIOS 菜单未发现独立雷电开关。
+
+二、Linux 检测与日志
+
+• 桌面 linux/sleep1.log：两次 s2idle 正常退出。EFI 卷 sleep2.log：选择 deep 后完成一次 S3，恢复时外置 xHCI 报错并重新初始化。
+• EFI 卷新增 linux-s3-test.sh。Linux 挂载该卷后可运行 sudo bash ./linux-s3-test.sh。脚本检测 deep，睡前写盘，唤醒后在脚本同目录追加 PCI/USB 拓扑、ACPI 路径、电源状态和 dmesg。日志名为 linux-s3-*.log。
+• 完整报告 linux-s3-20261205-161909-HLfB79.log 的文件名时间是 UTC。脚本测试对应北京时间 12 月 6 日 00:19:10 至 00:19:57，deep 挂起调用返回 0。
+• 同一次 Linux 启动的内核日志共有三轮完整 S3 进入与恢复。三轮都出现 xhci_hcd 0000:38:00.0: xHC error in resume, USBSTS 0x401, Reinit，随后正常 PM: suspend exit。
+• 已确认 Linux 38:00.0 = Intel Maple Ridge 8086:1135，ACPI 路径为 _SB.PC00.RP25.PXSX.TBDU.XHCI。它就是 macOS 下的雷电 USB 控制器。Linux 恢复时记录两个根集线器失电或复位，但驱动可以重新初始化。
+
+三、结论与当前状态
+
+Linux 实测证明这台机器能走通 S3。macOS 的 0x1F 说明睡眠后的恢复路径失败，日志还不能定位具体设备或方法。RTC 写入、RTC IRQ 8、关闭 XOSI、关闭雷电注入并在系统内弹出，均未解决。真正的雷电断电对照仍未完成。
+
+整理时内置 EFI：XOSI 开启；RTC IRQ 8、雷电 NHI SSDT 和 RP25 诊断探针均关闭；未启用 RTCMemoryFixup；S3→S5、ForceShut 及其两条重命名当前开启。这个快照不代表每一轮测试用的配置。仅显示器休眠可作为临时用法，整机 S3 仍未修复。

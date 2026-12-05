@@ -112,3 +112,28 @@ Project credits
 - [asus-linux-drivers asus-numberpad-driver](https://github.com/asus-linux-drivers/asus-numberpad-driver)
 - [Dortania OpenCore Guide](https://dortania.github.io/)
 - [极光呆呆脑 (bilijp153)](https://github.com/bilijp153)
+
+## S3 sleep testing
+
+### Results
+
+December 5–6, 2026, BIOS 322. Ubuntu Live in deep mode logged three complete S3 suspend and resume cycles. macOS Tahoe 26.7.3 (25G342) repeatedly rebooted after sleep, with some runs reporting Sleep Wake failure in EFI (0x0000001F). Genuine macOS S3 resume remains unresolved and the root cause is unknown.
+
+### Linux comparison
+
+On all three resumes, the Maple Ridge USB controller 8086:1135 (38:00.0) reported USBSTS 0x401. The Linux driver reinitialized it and logged PM: suspend exit. Two s2idle cycles were recorded separately.
+
+### macOS troubleshooting
+
+RTC writes, RTC IRQ 8, disabling XOSI, and removing the Thunderbolt NHI and xHCI from macOS before sleep did not fix the issue. A comparison with the Thunderbolt controller physically powered off is still pending. Two IOThunderboltFamily panics reported Last Sleep as zero and were recorded separately.
+
+### Original notes, logs, and scripts
+
+- [macOS investigation notes](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/macos-sleep-investigation.txt)
+- [1111.txt](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/1111.txt)
+- [linux-s3-20261205-161909-HLfB79.log](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/linux-s3-20261205-161909-HLfB79.log)
+- [linux-s3-test.sh](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/linux-s3-test.sh)
+- [sleep1.log](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/sleep1.log)
+- [txt.txt.sh](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/txt.txt.sh)
+
+> The EFI sleep patch comes from the PCBETA forum. It avoids entering sleep and triggering a reboot and error on wake. It does not restore real sleep and is referred to as fake sleep on this machine.

@@ -1,0 +1,17 @@
+===== Sat Dec  5 13:26:20 UTC 2026 =====
+uptime:  13:26:20 up 15 min,  1 user,  load average: 0.91, 0.82, 0.74
+dmesg sleep related:
+[    0.343992] Low-power S0 idle used by default for system suspend
+[    0.435858] input: Sleep Button as /devices/platform/PNP0C0E:00/input/input1
+[    0.435869] ACPI: button: Sleep Button [SLPB]
+[    0.468340] rtc_cmos rtc_cmos: RTC can wake from S4
+[    0.750567] nvme 0000:6e:00.0: platform quirk: setting simple suspend
+[    0.750645] nvme 0000:6c:00.0: platform quirk: setting simple suspend
+[  144.675277] PM: suspend entry (s2idle)
+[  144.761879] printk: Suspending console(s) (use no_console_suspend to debug)
+[  157.467778] PM: suspend exit
+[  182.320309] PM: suspend entry (s2idle)
+[  182.401390] printk: Suspending console(s) (use no_console_suspend to debug)
+[  206.451744] PM: suspend exit
+
+
