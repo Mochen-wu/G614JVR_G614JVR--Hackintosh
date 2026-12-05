@@ -174,6 +174,30 @@ Fallback
   Finder 的 ⏏ 与 diskutil eject。
 
 
+## S3 真睡眠实测
+
+### 实测结论
+
+2026 年 12 月 5–6 日，BIOS 322。Ubuntu Live 选择 deep 后，内核记录三轮完整的 S3 挂起与恢复。macOS Tahoe 26.7.3（25G342）多次入睡后重新开机，部分复现报 Sleep Wake failure in EFI（0x0000001F）。真正的 macOS S3 恢复仍未修复，根因尚未定位。
+
+### Linux 对照
+
+三轮恢复均记录 Maple Ridge USB 控制器 8086:1135（38:00.0）报 USBSTS 0x401。Linux 驱动重新初始化后正常记录 PM: suspend exit。另有两轮 s2idle 记录，单独作为对照。
+
+### macOS 排查
+
+RTC 写入、RTC IRQ 8、停用 XOSI，以及睡前在系统内移除雷电 NHI 和 xHCI，都未解决问题。雷电控制器物理断电的对照尚未完成。另有两份 IOThunderboltFamily panic 的 Last Sleep 为零，单独记录。
+
+### 原始记录、日志与脚本
+
+- [macOS 睡眠排查原稿](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/macos-sleep-investigation.txt)
+- [1111.txt](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/1111.txt)
+- [linux-s3-20261205-161909-HLfB79.log](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/linux-s3-20261205-161909-HLfB79.log)
+- [linux-s3-test.sh](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/linux-s3-test.sh)
+- [sleep1.log](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/sleep1.log)
+- [txt.txt.sh](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/txt.txt.sh)
+
+> 该EFI启用的睡眠补丁仅仅是来自于远景论坛的补丁，并未真正解决睡眠，解决的是避免进入睡眠状态导致唤醒又重启、报错。故在此机器上称其为假睡眠。
 
 
 
@@ -199,27 +223,3 @@ This repository is built for **technical research and educational purposes only*
 Please comply with local laws and end-user agreements of relevant vendors.
 No commercial use, no warranty of any kind.
 
-## S3 真睡眠实测
-
-### 实测结论
-
-2026 年 12 月 5–6 日，BIOS 322。Ubuntu Live 选择 deep 后，内核记录三轮完整的 S3 挂起与恢复。macOS Tahoe 26.7.3（25G342）多次入睡后重新开机，部分复现报 Sleep Wake failure in EFI（0x0000001F）。真正的 macOS S3 恢复仍未修复，根因尚未定位。
-
-### Linux 对照
-
-三轮恢复均记录 Maple Ridge USB 控制器 8086:1135（38:00.0）报 USBSTS 0x401。Linux 驱动重新初始化后正常记录 PM: suspend exit。另有两轮 s2idle 记录，单独作为对照。
-
-### macOS 排查
-
-RTC 写入、RTC IRQ 8、停用 XOSI，以及睡前在系统内移除雷电 NHI 和 xHCI，都未解决问题。雷电控制器物理断电的对照尚未完成。另有两份 IOThunderboltFamily panic 的 Last Sleep 为零，单独记录。
-
-### 原始记录、日志与脚本
-
-- [macOS 睡眠排查原稿](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/macos-sleep-investigation.txt)
-- [1111.txt](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/1111.txt)
-- [linux-s3-20261205-161909-HLfB79.log](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/linux-s3-20261205-161909-HLfB79.log)
-- [linux-s3-test.sh](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/linux-s3-test.sh)
-- [sleep1.log](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/sleep1.log)
-- [txt.txt.sh](https://github.com/Mochen-wu/G614JVR_G614JVR--Hackintosh/blob/main/assets/s3-sleep/linux/txt.txt.sh)
-
-> 该EFI启用的睡眠补丁仅仅是来自于远景论坛的补丁，并未真正解决睡眠，解决的是避免进入睡眠状态导致唤醒又重启、报错。故在此机器上称其为假睡眠。
