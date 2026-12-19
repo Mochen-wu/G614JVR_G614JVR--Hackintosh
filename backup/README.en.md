@@ -81,6 +81,13 @@ The Thunderbolt NHI driver loaded successfully. Thunderbolt peripherals still ne
 ![Thunderbolt NHI screenshot 2](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-2.png)
 ![Thunderbolt NHI screenshot 3](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-3.png)
 
+### Thunderbolt stack is alive
+
+Under macOS Sequoia, terminal checks run through WorkBuddy AI confirmed that the Thunderbolt tree is alive (the full Thunderbolt bus tree is built). This requires the Thunderbolt-stack version of the config and a Sequoia system; other systems have not been tested.
+
+![Thunderbolt stack status 1](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt-stack-status.png)
+![Thunderbolt stack status 2](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt-stack-sequoia.png)
+
 ## Screenshots
 
 <div align="center">
