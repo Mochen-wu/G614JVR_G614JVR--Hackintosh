@@ -81,6 +81,13 @@ NVRM: _sysCreateOs: RM Access Sys Cap creation failed: 0x56
 ![雷电 NHI 实机截图 2](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-2.png)
 ![雷电 NHI 实机截图 3](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt4-3.png)
 
+### 雷电栈活了
+
+在 macOS Sequoia 系统下，通过 WorkBuddy AI 在终端检测，确认雷电树是活的（Thunderbolt 总线树完整建立）。前提是必须使用雷电栈版本的 config，并且系统处于 Sequoia；其他系统未测试。
+
+![雷电栈状态检测 1](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt-stack-status.png)
+![雷电栈状态检测 2](https://mochen-wu.github.io/G614JVR_G614JVR--Hackintosh/assets/thunderbolt-stack-sequoia.png)
+
 ## 实机截图
 
 <div align="center">
